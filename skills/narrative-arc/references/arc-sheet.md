@@ -104,7 +104,7 @@ The spine is provisional. The first slides follow the chosen frame to start the 
 
 For a talk, deck or workshop, this column is the act number (1 to 4). For an article, it is one of drivers, impact, root causes, solution or where to start.
 
-**Minute budget:** act 1 [m], act 2 [m], act 3 [m], act 4 [m], each marked "keep tight" or "keep lean".
+**Minute budget (for a talk, deck or workshop):** act 1 [m], act 2 [m], act 3 [m], act 4 [m], each marked "keep tight" or "keep lean".
 
 **First solution starts at:** minute [m] of [total] ([share]%). Floor: 40%.
 
@@ -183,4 +183,4 @@ v) **Behind it:** each trend with its source and date; the proof story's before 
 
 ### Beats placed
 
-Every required beat is placed: the opening move (the show of hands), the shared problem, the frame and the title (sections 1 and 2), forgiveness and the destination (2), the mission (2), the dated trends (3), the model on the frame (4), the proof story (5), the fear named and answered last (6), the three moves and the callback (7), the minute budget (above), a story or metaphor in every act, and a confirm before the first promise (1). The open loop, the room activity and the formal close are left out for time. The "I was wrong" beat is not used, because the opening story already carries the speaker's own wrong turn.
+Every required beat is placed: the opening move (the show of hands), the shared problem, the frame and the title (sections 1 and 2), forgiveness and the destination (2), the mission (2), the dated trends (3), the model on the frame (4), the proof story (5), the fear named and answered last (6), the three moves and the callback (7), the minute budget (above), a story or metaphor in every act, and a confirm before the first promise (1). The open loop, the room activity and the formal close are left out for time. The pilot story in section 2 is both the recommended opening story and the optional "I was wrong" beat: the speaker once spent a quarter on a pilot that returned nothing. It serves the throughline and concedes no counter-argument. The recommended light moment sits in section 5, straight after the heaviest slide, and the recommended closing line sits in section 7.
