@@ -32,3 +32,11 @@ Note: a secondary summary of Anderson's 2016 book, the source of the throughline
 [S10] Speakola. (n.d.). *Trey Parker and Matt Stone: 'This happened, and then this happened, and then this happens -- that's not a movie, that's not a story', NYU writing seminar - 2014*. Retrieved October 19, 2026, from https://speakola.com/arts/matt-stone-trey-parker-nyu-writing-class-2014
 > "What should happen between every beat that you've written down, is either the word 'therefore' or 'but'."
 Note: a transcript of the seminar filmed for mtvU's *Stand In*. Speakola dates it 6 June 2014.
+
+[S11] Taylor, P. J., Russ-Eft, D. F., & Chan, D. W. L. (2005). A meta-analytic review of behavior modeling training. *Journal of Applied Psychology, 90*(4), 692-709. https://doi.org/10.1037/0021-9010.90.4.692
+> "when practice included trainee-generated scenarios, when trainees were instructed to set goals"
+Note: a meta-analysis of 117 studies, quoted from the abstract. The source of the training act 4.
+
+[S12] Grossman, R., & Salas, E. (2011). The transfer of training: What really matters. *International Journal of Training and Development, 15*(2), 103-120. https://doi.org/10.1111/j.1468-2419.2011.00373.x
+> "Aspects of training should mirror the environment in which trained competencies will be applied as closely as possible."
+Note: page 111. The source of practice on the learner's own work.

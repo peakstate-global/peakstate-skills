@@ -16,6 +16,16 @@ The default shape for a talk, deck or workshop. The room is the hero and the spe
 - **The emotional turn sits at the end of act 3.** The fear is named and answered after the tools.
 - **The first solution starts at or after 40% of the running time.** Act 3 usually starts there; act 4 is short.
 
+## Training sessions
+
+A session with at least 20% hands-on time keeps the four acts and changes three rules, because practice minutes behave differently from listening minutes.
+
+| Rule | In a talk | In a training session | Why |
+|---|---|---|---|
+| The clock | The first solution starts at or after 40% of the running time | It starts at or after 40% of talk time: the minutes the room listens, leaving out practice and writing | The floor protects a listening room from a promise heard before it feels understood. A practising room hears no promise, and counting its minutes would push the first technique past the practice the session exists for |
+| Act 4 | About a minute | About 15% of the running time (12% to 17%), mostly hands-on | Act 4 holds the transfer work: a written goal, one task repeated without help, a routine for the week. Transfer research links goal-setting and practice on the learner's own work to use back at work (S11, S12), and a one-minute act 4 drops that work |
+| Notes on a practice slide | The five-line briefing, with no clock times or stage directions | A facilitator card: the timer, the roles, the path for anyone without access to the tool, what to listen for, and the debrief question | A practice slide is mostly stage direction, which the briefing keeps out of the notes |
+
 ## The beats, by tier
 
 Required beats are in every talk. Recommended beats strengthen most talks. Optional beats are cut first for time. Counts: 16 required, 11 recommended, 4 optional. The arc sheet places each required beat in a section, or says in one line why the talk leaves it out.
@@ -106,7 +116,7 @@ For a talk, deck or workshop, this column is the act number (1 to 4). For an art
 
 **Minute budget (for a talk, deck or workshop):** act 1 [m], act 2 [m], act 3 [m], act 4 [m], each marked "keep tight" or "keep lean".
 
-**First solution starts at:** minute [m] of [total] ([share]%). Floor: 40%.
+**First solution starts at:** minute [m] of [total] ([share]%). Floor: 40%. For a training session, also give the talk-time share: minute [m] of [talk minutes] ([share]%).
 
 **Beats placed:** each required beat with its section, or "left out" and the reason in one line. Recommended and optional beats used, with their sections.
 
@@ -127,7 +137,7 @@ For a talk, deck or workshop, this column is the act number (1 to 4). For an art
 
 Rules for the spine:
 
-- Background before solutions. Acts 1 and 2 (for an article, the drivers, the impact and the root causes) come before any section that offers a fix, and together they take at least 40% of the running time.
+- Background before solutions. Acts 1 and 2 (for an article, the drivers, the impact and the root causes) come before any section that offers a fix, and together they take at least 40% of the running time (of talk time, in a training session).
 - The "to saying" of each section is the "from saying" of the next.
 - Vocabulary comes before application: teach the options before the audience applies them to its own case.
 - The last section answers "where do I start?", not "what is the method?".
