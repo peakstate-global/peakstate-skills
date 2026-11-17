@@ -2,6 +2,8 @@
 
 Each entry carries the date it was retrieved. Entries S4 to S9 were copied from the talk-craft research notes of 14 October 2026.
 
+Version 0.8 adds no new external source. The four acts, the beats by tier and the first-arc order are the author's own method, drawn from reviews of delivered talks; the moves per act come from S3.
+
 [S1] Duarte, N. (2010). *Resonate: Present visual stories that transform audiences*. Wiley. Retrieved September 29, 2026, from https://www.duarte.com/resources/books/resonate/
 
 [S2] Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). Know your customers' "jobs to be done". *Harvard Business Review, 94*(9), 54–62. Retrieved September 29, 2026, from https://hbr.org/2016/09/know-your-customers-jobs-to-be-done

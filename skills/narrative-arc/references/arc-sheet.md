@@ -1,12 +1,80 @@
 # The arc sheet
 
-Fill this in before any slide or paragraph is written, and get it approved.
+For a talk, deck or workshop, show the first arc first (below), and let the author pick a frame. The first slides may follow fast; the spine stays provisional until the author's final outline. For an article, fill in the arc sheet and get it approved before any paragraph is written.
+
+## The four acts
+
+The default shape for a talk, deck or workshop. The room is the hero and the speaker is the guide. The drivers of the older shape move into act 2 as the trends.
+
+| Act | What the room hears | Moves (S3) |
+|---|---|---|
+| 1. You are here, and it is normal | A shared problem they own, a frame that maps the journey, forgiveness, a better place, and why the speaker is here | Confirm their suspicions; justify their failures; encourage their dreams |
+| 2. Why the gap is hard | The terrain and its hazards, the trends, the insight, the myths | Confirm their suspicions |
+| 3. The way through, and proof it has been walked | The model and method, the tools, proof stories, then the fear named and answered | Allay their fears |
+| 4. Your first steps, with the speaker beside them | A few concrete moves, a callback to the frame, the offer on the slide | Always on your side |
+
+- **The emotional turn sits at the end of act 3.** The fear is named and answered after the tools.
+- **The first solution starts at or after 40% of the running time.** Act 3 usually starts there; act 4 is short.
+
+## The beats, by tier
+
+Required beats are in every talk. Recommended beats strengthen most talks. Optional beats are cut first for time. Counts: 16 required, 11 recommended, 4 optional. The arc sheet places each required beat in a section, or says in one line why the talk leaves it out.
+
+| Act | Beat | Tier |
+|---|---|---|
+| 1 | An opening move that commands the room, fitted to the context | Required |
+| 1 | A shared problem the room owns, easy to own and true for everyone in it | Required |
+| 1 | That problem voiced as a tension between camps, in their words, with truth on both sides | Recommended |
+| 1 | A frame that rings true and maps the journey everyone is on, borrowed and renamed or the speaker's own, chosen from three options | Required |
+| 1 | Forgive the room: where they are is normal | Required |
+| 1 | A positive destination | Required |
+| 1 | The speaker's mission, with generosity, with credentials sprinkled through and often given by whoever introduces them | Required |
+| 1 | A short personal story to open, which humanises the speaker and carries their experience | Recommended |
+| 1 | An open loop, paid off in act 4 | Optional |
+| 2 | The background before any tools: trends and drivers, dated | Required |
+| 2 | The hazards, each with a commitment from the room: a show of hands, a vote with their feet, or similar | Recommended |
+| 2 | An insight, borrowed or the speaker's own, cited on the slide when borrowed | Recommended |
+| 2 | A myth busted, as a turning point that makes the way through possible or that allays a fear | Recommended |
+| 3 | The model, with the frame returning as the map | Required |
+| 3 | Proof as short stories about people the speaker has worked with, or big organisations already succeeding that way | Required |
+| 3 | The fear named and answered last | Required |
+| 3 | The tools or skills, kept tight, each demo one summary slide with the detail behind a QR code | Recommended |
+| 3 | One moment the room will repeat afterwards (the S.T.A.R. moment) | Recommended |
+| 3 | A light moment after the heaviest slide | Recommended |
+| 3 | A room activity | Optional |
+| 4 | A few concrete moves, usually three | Required |
+| 4 | A callback to the frame and the title | Required |
+| 4 | The offer on the slide, the QR code and the hand-out, never in the speaker's mouth | Recommended |
+| 4 | The closing line, in quotes | Recommended |
+| 4 | A formal close | Optional |
+| All | A title that challenges a belief | Required |
+| All | A minute budget per act, with "keep tight" and "keep lean" marks | Required |
+| All | A story or metaphor in every act, from the story bank, chosen for the audience | Required |
+| All | A confirm or a justify before the first promise | Required |
+| All | A check-in with the room in every act | Recommended |
+| All | An "I was wrong" beat | Optional |
+
+**The short cut** drops the optional beats first, then the demos. Stories and emotional beats stay.
+
+## The first arc
+
+For a talk, deck or workshop, deliver the first arc in this order:
+
+i) **A title** that challenges a belief.
+ii) **Three openings.** Each is a shared problem in the room's words and a frame that maps the journey. The author picks one or brings their own.
+iii) **The key points as an outline**, per act, written as a spoken walk-through of what the room sees and hears, with a minute budget per act and "keep tight" or "keep lean" marks.
+iv) **The spine table**, aligned to the outline section by section, with the premise, from, to, feel, move and link columns, and the read-through tests run on it.
+v) **Behind it:** the background drivers, evidence for each act, and the audience's fears, drawn from what the audience has said where the author has it.
+
+The spine is provisional. The first slides follow the chosen frame to start the author's thinking, and the spine locks at the author's final outline.
 
 ## Template
 
 **Audience:** who they are, what they already know, what they are responsible for.
 
 **Job to be done:** When [situation], they want to [progress], so they can [outcome].
+
+**Title:** for a talk, a challenge to a belief.
 
 **Throughline:** one idea, 15 words or fewer, written before the spine.
 
@@ -26,27 +94,32 @@ Fill this in before any slide or paragraph is written, and get it approved.
 
 **Where to start:** the one action they take afterwards.
 
-**The opening:** the change in the world the room already feels, before any framework.
+**The opening:** for a talk, the shared problem the room owns and the frame that maps the journey (the one the author chose from three). For an article, the change in the world the reader already feels, before any framework.
 
 **The spine:**
 
-| Section | Beat | Link from the last section | Its premise, in one sentence | Moves them from saying | To saying | They feel | Move, and the line that delivers it |
+| Section | Act or beat | Link from the last section | Its premise, in one sentence | Moves them from saying | To saying | They feel | Move, and the line that delivers it |
 |---|---|---|---|---|---|---|---|
-| 1 | drivers | (opens) | … | … | … | … | confirm: "I know you're thinking …, and you're right." |
+| 1 | 1 | (opens) | … | … | … | … | confirm: "I know you're thinking …, and you're right." |
 
-The beat is one of drivers, impact, root causes, solution or where to start.
+For a talk, deck or workshop, this column is the act number (1 to 4). For an article, it is one of drivers, impact, root causes, solution or where to start.
+
+**Minute budget (for a talk, deck or workshop):** act 1 [m], act 2 [m], act 3 [m], act 4 [m], each marked "keep tight" or "keep lean".
 
 **First solution starts at:** minute [m] of [total] ([share]%). Floor: 40%.
+
+**Beats placed:** each required beat with its section, or "left out" and the reason in one line. Recommended and optional beats used, with their sections.
 
 **The moments:**
 
 | Moment | What it is | Section and slide |
 |---|---|---|
-| Peak | The one emotional high point | … |
-| Last 60 seconds | The scripted last line and image, echoing the open | … |
-| Open loop | The question planted early, and where it pays off | … and … |
+| Peak | The emotional turn at the end of act 3: the fear named and answered | … |
+| Closing line | One line, in quotes, calling back to the frame and the title | … |
+| Open loop (optional) | The question planted early, and where it pays off | … and … |
 | S.T.A.R. moment | Its type (dramatisation, repeatable line, striking visual, story, shocking statistic made physical, emulated demonstration) and what the room sees | … |
-| Credibility story | One specific story, in the first three minutes | … |
+| Mission | Why the speaker is here, with generosity; credentials sprinkled through, or given by whoever introduces them | … |
+| Opening story (recommended) | A short personal story that humanises the speaker and carries their experience | … |
 | "I was wrong" (optional, only if a true story serves the throughline) | What the speaker once believed, and what changed it, or "not used" and why | … |
 | Light moments | Each one, the first straight after the heaviest slide | … |
 | Stories | One per section, from the story bank, or marked as a gap | … |
@@ -54,7 +127,7 @@ The beat is one of drivers, impact, root causes, solution or where to start.
 
 Rules for the spine:
 
-- Background before solutions. The drivers, the impact and the root causes come before any section that offers a fix, and together they take at least 40% of the running time.
+- Background before solutions. Acts 1 and 2 (for an article, the drivers, the impact and the root causes) come before any section that offers a fix, and together they take at least 40% of the running time.
 - The "to saying" of each section is the "from saying" of the next.
 - Vocabulary comes before application: teach the options before the audience applies them to its own case.
 - The last section answers "where do I start?", not "what is the method?".
@@ -66,40 +139,48 @@ Rules for the spine:
 - Read the moves alone, top to bottom. A confirm or a justify comes before the first promise, and all five moves appear.
 - Every section serves the throughline. Name any that serves it only indirectly.
 
-## Worked example: a 90 minute workshop on where AI belongs in the work
 
-**Audience:** internal agile and product coaches in a large organisation. They use a desktop assistant, hear "agents" everywhere, and are asked by teams and executives which work AI should take.
+## Worked example: a 30 minute talk on which work AI should take
 
-**Job to be done:** When a team or executive asks what to automate, they want a way to choose, so they can give an answer they can defend and start somewhere safe.
+**Audience:** team leaders in a large organisation. They use a desktop assistant, hear "agents" everywhere, and are asked by their teams and their managers which work AI should take.
+
+**Job to be done:** When someone asks what to automate, they want a way to choose, so they can give an answer they can defend and start somewhere safe.
 
 **Throughline:** "Choose the work first; most AI ideas should die cheaply in the room." (13 words)
 
-**Where they start:**
+### The first arc
 
-| Belief they arrive with | What it costs them | Label | Section |
-|---|---|---|---|
-| AI means a chatbot | They miss the plays already running, such as scoring models | INFERRED | 2 |
-| The question is which jobs AI replaces | Roles are bundles of work, so the question has no answer | OBSERVED | 3 |
-| Agents are the destination | Ideas go to the most expensive, least predictable play, when a workflow often returns more | OBSERVED | 2 and 6 |
-| We have to be seen doing AI | Pilot sprawl, pilots that return nothing, and fatigue | INFERRED | 5 |
-| A human in the loop makes it safe | The person at the gate cannot keep up, so it becomes a rubber stamp or a chokepoint | OBSERVED | 6 |
+i) **Title:** "Most of your AI ideas should die in this room."
 
-**The shift:** from "AI is a chatbot, and we should find processes it can take over" to "AI is four different plays, we choose the work first, kill most ideas cheaply, and design what the human at the gate is for".
+ii) **Three openings:**
 
-**Where to start:** one bounded, checkable workflow step that repeats every week, with a named person at the gate.
+- **A.** Problem: "Everyone has been told to do something with AI, and nobody has said which work." Frame: a road from trying, to choosing, to scaling.
+- **B.** Problem, as two camps: "Half of you think AI is overhyped, and half of you think you are already behind. Both halves are right." Frame: a ladder of four plays, from an assistant on the desk to an agent that runs on its own. **The author chose B.**
+- **C.** Problem: "Your pilots are busy and your results are thin." Frame: a funnel that takes ideas in wide and lets few out.
 
-**The opening:** teams across the organisation already use AI every day, and nobody chose which work it should take.
+iii) **The spoken outline:**
 
-**The spine:**
+- **Act 1, minutes 0 to 7 (keep tight).** The room sees the title and is asked for a show of hands: who has been asked this month what AI should take? It hears the two camps in its own words, and hears that both are right. The ladder appears, empty. The room hears that where it is now is where most teams are, and that the better place is a team that can turn down an AI idea in ten minutes and back one it can defend. The speaker says why they are here: they once spent a quarter on a pilot that returned nothing, and they want the room to keep that quarter.
+- **Act 2, minutes 7 to 13 (keep lean).** The room sees two dated trends: use is rising fast, and the cost of the most autonomous play is rising with it. Each hazard gets a show of hands. A short story about a team that bought an agent for work a checklist could do sets up the myth. The myth "agents are the destination" falls: the most autonomous rung is the most expensive one, not the most valuable.
+- **Act 3, minutes 13 to 27 (keep tight on the tools).** The ladder returns as the map. The room hears five questions that end most ideas in ten minutes, one summary slide each, with the detail behind a QR code. Proof is a short story about a team that ended eight of ten ideas and shipped the ninth. After the heaviest slide (what a failed pilot costs), a light moment at the speaker's own expense. Then the fear is named: "If I turn ideas down, I look like I am against AI." It is answered: the person who turns down nine ideas is the one trusted with the tenth.
+- **Act 4, minutes 27 to 30 (keep lean).** Three moves: pick one repeating, checkable step; put a named person at the gate; set a date. The ladder and the title return. The offer is on the slide and the hand-out. The closing line: "Choose the work, and let most of the ideas go."
 
-| Section | Link | Premise | From saying | To saying | Move |
-|---|---|---|---|---|---|
-| 1. Open | (opens) | You hold beliefs about AI that are costing you | "This is one more AI session." | "I recognise one of these beliefs." | confirm: "I know you're thinking this is one more AI session, and you're right to be tired of them." |
-| 2. What AI is now | but | AI is four plays that differ in who holds the loop, cost and return | "Agents are where it is heading." | "The most autonomous play is the most expensive, not the most valuable." | justify: "Your pilots stalled because they started at the most expensive play, not because your teams got it wrong." |
-| 3. Which work | therefore | The unit is the work, never the job | "Which jobs will AI replace?" | "I can place my own work and name its posture." | encourage: "You can be the person who answers 'what do we automate?' with a reason." |
-| 4. Match | therefore | Each posture reaches for different plays | "Any AI will do." | "I know which plays fit my work." | on your side: "We'll place my own work first, so you can see me get it wrong." |
-| 5. Kill it cheaply | but | Most candidates should die in the room | "We should start a pilot." | "My candidate survives five questions, or I saved a quarter." | allay: "Killing an idea in the room is not failure. Here are the five questions that do it in ten minutes." |
-| 6. Price it honestly | but | The person at the gate sets the ceiling | "A human in the loop makes it safe." | "I know what my gate's person is for, and whether they can keep up." | allay: "The gate is where the risk sits, and you can size it before you build." |
-| 7. Start here | therefore | Start one rung lower, with a named gate and a date | "Where do I start?" | "I leave with one candidate, its play, its gate and a date." | on your side: "Pick one; I'll take the first call on it with you." |
+The first solution starts at minute 13 of 30 (43%).
 
-**The moments:** the peak is section 5, where the room's own candidates die on a show of hands (a live scoring beat, the S.T.A.R. moment of type dramatisation). The open loop is a question in section 1, "which of your ideas would you bet a quarter on?", paid off in section 7. The credibility story, in the first three minutes, is the facilitator's own pilot that ran a quarter and returned nothing. The "I was wrong" beat sits in section 2: the facilitator once argued agents were the destination. The first light moment follows section 5's kills. The close mirrors the title slide and repeats the throughline.
+iv) **The spine:**
+
+| Section | Act | Link | Premise | From saying | To saying | They feel | Move |
+|---|---|---|---|---|---|---|---|
+| 1. Two camps | 1 | (opens) | Both camps in the room are right | "This is one more AI talk." | "That's my camp, and the other one has a point." | Seen | confirm: "I know half of you think this is hype, and you're right to be tired of it." |
+| 2. Where you are | 1 | therefore | Where you are is normal, and a better place exists | "We are behind." | "Most teams are here, and there is a way to choose." | Relieved | justify: "Your pilots stalled because they started on the most expensive rung, not because your teams got it wrong." |
+| 3. The terrain | 2 | but | The most autonomous play costs the most and often returns the least | "Agents are where it is heading." | "The top rung is the most expensive, not the most valuable." | Curious | confirm: "You suspected the agent demos were too good to be true." |
+| 4. The ladder | 3 | therefore | Place the work on the ladder before you pick a tool | "Any AI will do." | "I can place my own work on a rung." | Capable | encourage: "You can be the person who answers 'what do we automate?' with a reason." |
+| 5. Five questions | 3 | but | Most ideas should end in the room | "We should start a pilot." | "My idea survives five questions, or I saved a quarter." | Sharp | allay: "Ending an idea in the room is not failure. Here are the questions that do it in ten minutes." |
+| 6. The fear | 3 | but | Turning ideas down earns the trust to back one | "I'll look like I'm against AI." | "Saying no to nine is how I get the tenth." | Resolved | allay: "The person who ends nine ideas is the one trusted with the tenth." |
+| 7. First steps | 4 | therefore | Start one rung lower, with a named gate and a date | "Where do I start?" | "I leave with one step, its gate and a date." | Ready | on your side: "Pick one, and the hand-out walks you through the first week." |
+
+v) **Behind it:** each trend with its source and date; the proof story's before and after; and the room's fears, taken from what this audience has said about AI pilots.
+
+### Beats placed
+
+Every required beat is placed: the opening move (the show of hands), the shared problem, the frame and the title (sections 1 and 2), forgiveness and the destination (2), the mission (2), the dated trends (3), the model on the frame (4), the proof story (5), the fear named and answered last (6), the three moves and the callback (7), the minute budget (above), a story or metaphor in every act, and a confirm before the first promise (1). The open loop, the room activity and the formal close are left out for time. The pilot story in section 2 is both the recommended opening story and the optional "I was wrong" beat: the speaker once spent a quarter on a pilot that returned nothing. It serves the throughline and concedes no counter-argument. The recommended light moment sits in section 5, straight after the heaviest slide, and the recommended closing line sits in section 7.
