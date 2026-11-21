@@ -157,6 +157,17 @@ with their locators, each linking to its exact passage in the references.
    approximation that the option rests on, drop the tag or say in the option itself why
    that disclosure does not touch it. The linter warns; the consistency is yours to judge.
 
+14. **Every `section.q` shows the thing being decided, in full, inside the question.** A
+   question that stands alone carries its own evidence: the reader never has to remember a
+   word from another document, an earlier round or the chat. A question about wording shows
+   the full current text and the full proposed text, word for word, labelled **Now** and
+   **Proposed**, never a fragment such as "end LO1 with 'and when each one fits'". A
+   question about a schedule, a table or a layout shows the current version and the
+   proposed version side by side (two small tables, two mockups), so the difference is
+   visible at a glance. A question that keeps something unchanged still shows it. Test: a
+   reader who opens only this question, cold, on a phone, can see what changes and decide
+   in under a minute. Length is never a reason to cut the excerpt.
+
 ### Acceptance list
 
 These three are judgement, so nothing refuses on them. Read the brief against them
@@ -170,6 +181,9 @@ before sending.
 - A "Recommended" tag on an option must be consistent with every disclosure in the same
   brief; a pre-registered gate passed by a margin below the reported precision cannot
   carry "Recommended".
+- Every section.q shows what is being decided in full: the current text and the proposed
+  text word for word (Now and Proposed), or the current and proposed version of a table,
+  schedule or layout side by side. No question points at text the reader cannot see.
 
 Self-check before sending: run `python3 assets/brief-lint.py <file>.html`, which checks the
 mechanical half of this list, then open the file and confirm you can see the H1 title block,
