@@ -1840,3 +1840,8 @@ body.diff-off section[data-round-state="new"] .sec-body, body.diff-off section[d
   .diff-add, .diff-del, section[data-round-state="new"] .sec-body, section.diff-retired .sec-body,
   section.diff-retired .q-body, .toc-pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Changed text in a Now / Proposed excerpt: <ins> is new wording, <del> is wording that goes.
+   Uses the theme's green and pink highlights so both read in light and dark. */
+ins { text-decoration: none; background: var(--hp-green); color: var(--fg); font-weight: 600; padding: 0 .15em; border-radius: 3px; }
+del { text-decoration: line-through; text-decoration-thickness: 2px; background: var(--hp-pink); color: var(--fg); padding: 0 .15em; border-radius: 3px; }

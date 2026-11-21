@@ -167,6 +167,12 @@ with their locators, each linking to its exact passage in the references.
    visible at a glance. A question that keeps something unchanged still shows it. Test: a
    reader who opens only this question, cold, on a phone, can see what changes and decide
    in under a minute. Length is never a reason to cut the excerpt.
+   **Highlight what changes.** Wrap removed words in `<del>` inside the Now text and new
+   words in `<ins>` inside the Proposed text (pink strike-through and bold green in
+   `brief.css`). **One decision per question:** never bundle two changes behind one
+   answer. If a change depends on another, say so in the second question's assumption
+   line. A brief that is a new set of questions gets a new `brief-id`, so the builder
+   does not overlay the previous round's diff on it.
 
 ### Acceptance list
 
