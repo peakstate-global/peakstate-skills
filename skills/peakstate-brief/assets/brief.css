@@ -1350,6 +1350,12 @@ body.fullwidth .sec-body, body.fullwidth .q-body {
 @media print {
   /* On paper the desk does not exist, so the paper is the page itself. */
   main { background: none; min-height: 0; padding: 0; }
+  /* Paper does not scroll. The screen caps a table at 65vh and clips each
+     section body for the fold animation; on paper both cut content off, so a
+     long table printed only its first screen. */
+  .tblwrap { max-height: none; overflow: visible; }
+  .sec-body, .q-body, .l5,
+  body.fullwidth .sec-body, body.fullwidth .q-body { overflow: visible; }
   .copybtn { display: none !important; }
   label.tick { opacity: 1; transform: none; position: static; height: auto;
                padding-left: 0; margin-left: 0; pointer-events: auto; }
