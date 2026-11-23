@@ -1354,6 +1354,10 @@ body.fullwidth .sec-body, body.fullwidth .q-body {
      section body for the fold animation; on paper both cut content off, so a
      long table printed only its first screen. */
   .tblwrap { max-height: none; overflow: visible; }
+  /* The "not storing anything" notice is about this screen, not the
+     document. The full-brief tab on Publish always shows it, because that tab
+     has no storage; it must not print at the top of every copy. */
+  #nopersist { display: none !important; }
   .sec-body, .q-body, .l5,
   body.fullwidth .sec-body, body.fullwidth .q-body { overflow: visible; }
   .copybtn { display: none !important; }
