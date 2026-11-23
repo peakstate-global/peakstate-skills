@@ -291,7 +291,9 @@
     :root, :root[data-theme="dark"], :root[data-theme="light"] { --bg: #f7f3ec; --fg: #201d18; --muted: #6c665c; --card: #fffdf8; --line: #ded7c9; --accent: #8c3a24; --accent-soft: #f7eae4; --done: #2f6d46; --done-soft: #e7f1ea; --mark: #ffe6a3; --mark-fg: #4a3800;
     --hp-yellow: #ffe6a3; --hp-green: #cfe6cd; --hp-blue: #d3e4fb; --hp-pink: #fbd7d2; --hp-purple: #e2dcf3; --danger: #a83228; --code: #f1ece1; --dirty: #b3261e; --desk: #efe9df; --gold: #9a7c33; --shadow: 0 1px 1px rgba(60,45,30,.04), 0 10px 30px -22px rgba(60,45,30,.5); }
     body { background: #fff; font-size: 11pt; }
-    section.brief-section, section.q { break-inside: avoid; }
+    /* A section may split across pages. Holding a long one whole pushed it to
+       the next page and left a blank page under the title. The heading still
+       stays with its first lines (break-after: avoid below). */
     .q-head, .sec-head { break-after: avoid; }
     a { color: inherit; }
   }
@@ -1378,8 +1380,11 @@ body.fullwidth .sec-body, body.fullwidth .q-body {
   .l5 { max-width: none; }
   details.example { margin-left: 0; }
   details.example, details.example[open] { box-shadow: none; }
-  .summary-page, .provblock { box-shadow: none; break-inside: avoid; }
-  dl.answers { break-inside: avoid; }
+  /* The summary box may split, or it jumps whole to page two and leaves page
+     one holding only the title. Each question stays with its answer. */
+  .summary-page, .provblock { box-shadow: none; }
+  dl.answers dt { break-after: avoid; }
+  dl.answers dd { break-inside: avoid; }
   h2.part { break-after: avoid; }
   .brief-title { break-after: avoid; }
 }
