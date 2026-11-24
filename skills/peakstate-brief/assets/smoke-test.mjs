@@ -548,6 +548,59 @@ const rcExportBuild = 'build' in json && /^Q1 Confirm/.test(json.answers[0].ques
 console.log(JSON.stringify({ diffOffer, diffDefaultOn, diffNoExtraQs, diffPillRight, diffNoHeadingPill, diffOffHides,
   diffPersisted, diffKeyboard, diffDefsSkipped, rcExportBuild, jsErrors: rerr }, null, 1));
 
+/* A big brief with saved comments loads at once. Re-anchoring used to rebuild
+   the whole document's text once per comment, so a 1,500-row brief with a few
+   dozen comments froze the page for over a minute. About 300,000 characters in
+   1,500 rows (the size of the brief that froze), 40 comments that
+   anchor, 10 that cannot, a repeated phrase picked by occurrence, two comments
+   that overlap, and two that share one text node. Each mark must cover exactly
+   its quote. */
+const ROWS = Array.from({ length: 1500 }, (_, i) =>
+  '<tr><td>Row ' + i + '</td><td>Invoice INV-' + i + ' for <strong>widget ' + i + '</strong> supply</td>' +
+  '<td>$' + i + '.00</td><td>checked ok</td><td>Bought at the Saturday auction as lot ' + i +
+  ', with the paperwork filed against the supplier and the GST worked out on the margin.</td></tr>').join('');
+writeFileSync(process.argv[2] + '/big.html', readFileSync(process.argv[2] + '/test.html', 'utf8')
+  .replace('data-brief-id="test-brief"', 'data-brief-id="big-brief"')
+  .replace(/<main>[\s\S]*<\/main>/, () => '<main><section class="brief-section" id="s-big" data-sec="big">' +
+    '<h2>Big</h2><div class="sec-body"><table><tbody>' + ROWS + '</tbody></table></div></section></main>'));
+const at = '2026-11-24T00:00:00.000Z';
+const bigC = [];
+for (let i = 0; i < 40; i++) {
+  const r = 20 + i * 37;
+  bigC.push({ cid: 'b' + i, text: 'INV-' + r + ' for widget ' + r + ' supply', comment: 'x', hl: 'yellow', nth: 0, at });
+}
+for (let i = 0; i < 10; i++) bigC.push({ cid: 'm' + i, text: 'no such words ' + i, comment: 'x', nth: 0, at });
+bigC.push({ cid: 'nth', text: 'checked ok', comment: 'x', nth: 700, at },
+  { cid: 'ov1', text: 'INV-900 for widget', comment: 'x', nth: 0, at },
+  { cid: 'ov2', text: 'widget 900 supply', comment: 'x', nth: 0, at },
+  { cid: 'sh1', text: 'Invoice INV-1301', comment: 'x', nth: 0, at },
+  { cid: 'sh2', text: 'for widget 1301', comment: 'x', nth: 0, at });
+const bp = await browser.newPage();
+const berr = [];
+bp.on('pageerror', (e) => berr.push(e.message));
+await bp.goto('file://' + process.argv[2] + '/big.html');
+await bp.evaluate((c) => localStorage.setItem('brief:big-brief', JSON.stringify({ comments: c })), bigC);
+await bp.goto('file://' + process.argv[2] + '/big.html', { timeout: 120000 });
+const bigMs = await bp.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => r(performance.now())), 0)));
+const bigMarks = await bp.evaluate(() => {
+  const out = {};
+  document.querySelectorAll('mark.cmt').forEach((m) => { out[m.dataset.cid] = (out[m.dataset.cid] || '') + m.textContent; });
+  return out;
+});
+const bigNth = await bp.evaluate(() => {
+  const m = document.querySelector('mark.cmt[data-cid="nth"]');
+  return m ? m.closest('tr').firstChild.textContent : null;
+});
+console.log(JSON.stringify({
+  bigLoadMs: Math.round(bigMs),
+  bigLoadFast: bigMs < 2000,
+  bigAllAnchored: bigC.filter((c) => c.cid[0] === 'b').every((c) => bigMarks[c.cid] === c.text),
+  bigMissingUnmarked: !Object.keys(bigMarks).some((k) => k[0] === 'm'),
+  bigNthOccurrence: bigNth === 'Row 700',
+  bigOverlapBoth: bigMarks.ov1 === 'INV-900 for widget' && bigMarks.ov2 === 'widget 900 supply',
+  bigSharedNode: bigMarks.sh1 === 'Invoice INV-1301' && bigMarks.sh2 === 'for widget 1301',
+  jsErrors: berr }, null, 1));
+
 await browser.close();
 
 /* ── two devices carry the same comment on: the merge keeps both ──────────

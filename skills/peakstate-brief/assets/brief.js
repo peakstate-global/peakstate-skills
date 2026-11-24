@@ -803,23 +803,54 @@
 
   /* Flatten the document to one whitespace-normalised string with an index map
      back into its text nodes, so a quote spanning several elements still
-     resolves to a single Range. */
+     resolves to a single Range.
+
+     The map is a list of linear segments, not one object per character: segment
+     s says flat index segAt[s] is offset segOff[s] of nodes[segNode[s]], and the
+     characters after it follow one for one until the next segment. A new segment
+     starts only where that stops being true (a new node, or a collapsed run of
+     whitespace). The old per-character build (str += ch, an object per char) cost
+     about two seconds a call on a 1,500-row brief, and reanchor paid it once per
+     saved comment, so a few dozen comments froze the page on load. */
   function flatten(root) {
-    var nodes = textNodesIn(root), str = '', map = [];
-    nodes.forEach(function (n) {
-      var v = n.nodeValue;
-      for (var i = 0; i < v.length; i++) {
-        var ch = /\s/.test(v[i]) ? ' ' : v[i];
-        if (ch === ' ' && str.slice(-1) === ' ') continue;
-        str += ch; map.push({ node: n, offset: i });
+    var nodes = textNodesIn(root), parts = [], segAt = [], segNode = [], segOff = [];
+    var len = 0, space = false;
+    function emit(k, off, s) {
+      var last = segAt.length - 1;
+      if (last < 0 || segNode[last] !== k || segOff[last] + (len - segAt[last]) !== off) {
+        segAt.push(len); segNode.push(k); segOff.push(off);
       }
-    });
-    return { text: str, map: map };
+      parts.push(s); len += s.length;
+    }
+    for (var k = 0; k < nodes.length; k++) {
+      var v = nodes[k].nodeValue, re = /\s+/g, i = 0, m;
+      do {
+        m = re.exec(v);
+        var end = m ? m.index : v.length;
+        if (end > i) { emit(k, i, v.slice(i, end)); space = false; }
+        if (m && !space) { emit(k, m.index, ' '); space = true; }
+        if (m) i = re.lastIndex;
+      } while (m);
+    }
+    return { text: parts.join(''), nodes: nodes, segAt: segAt, segNode: segNode, segOff: segOff };
   }
 
-  function findRange(root, quote, nth) {
-    if (!root || !quote) return null;
-    var f = flatten(root), q = norm(quote);
+  /* The text node and offset behind flat index i, by binary search on segAt. */
+  function pointAt(f, i) {
+    if (i < 0 || i >= f.text.length) return null;
+    var lo = 0, hi = f.segAt.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (f.segAt[mid] <= i) lo = mid; else hi = mid - 1;
+    }
+    return { k: f.segNode[lo], node: f.nodes[f.segNode[lo]], offset: f.segOff[lo] + (i - f.segAt[lo]) };
+  }
+
+  /* The nth occurrence of quote in one flatten, as flat indices plus the two
+     boundary points. Separate from findRange so a caller anchoring many quotes
+     flattens once rather than once per quote. */
+  function locate(f, quote, nth) {
+    var q = norm(quote || '');
     if (!q) return null;
     var from = 0, at = -1, seen = 0, hit;
     while ((hit = f.text.indexOf(q, from)) !== -1) {
@@ -827,11 +858,20 @@
       if (seen === (nth || 0)) break;
       seen++; from = hit + 1; at = -1;
     }
-    if (at === -1 || !f.map[at] || !f.map[at + q.length - 1]) return null;
-    var a = f.map[at], b = f.map[at + q.length - 1];
+    if (at === -1) return null;
+    var a = pointAt(f, at), b = pointAt(f, at + q.length - 1);
+    return a && b ? { start: at, end: at + q.length, a: a, b: b } : null;
+  }
+  function rangeOf(hit) {
     var r = document.createRange();
-    r.setStart(a.node, a.offset); r.setEnd(b.node, b.offset + 1);
+    r.setStart(hit.a.node, hit.a.offset); r.setEnd(hit.b.node, hit.b.offset + 1);
     return r;
+  }
+
+  function findRange(root, quote, nth) {
+    if (!root || !quote) return null;
+    var hit = locate(flatten(root), quote, nth);
+    return hit ? rangeOf(hit) : null;
   }
 
   /* Which occurrence of this text the reader actually selected — without it,
@@ -841,7 +881,7 @@
     if (!q) return 0;
     var probe = document.createRange(), from = 0, at, i = 0;
     while ((at = f.text.indexOf(q, from)) !== -1) {
-      var a = f.map[at], b = f.map[at + q.length - 1];
+      var a = pointAt(f, at), b = pointAt(f, at + q.length - 1);
       if (a && b) {
         probe.setStart(a.node, a.offset); probe.setEnd(b.node, b.offset + 1);
         if (probe.compareBoundaryPoints(Range.START_TO_START, range) === 0) return i;
@@ -852,9 +892,11 @@
   }
 
   /* Wrap every text node the range touches in its own <mark>, instead of one
-     surroundContents() that throws the moment the range crosses an element. */
-  function wrapRange(range, cid, hl) {
-    var all = textNodesIn(main()).filter(function (n) {
+     surroundContents() that throws the moment the range crosses an element.
+     `nodes`, when given, is the candidate list (reanchor passes the slice of its
+     flatten that the range spans), which saves a walk of the whole document. */
+  function wrapRange(range, cid, hl, nodes) {
+    var all = (nodes || textNodesIn(main())).filter(function (n) {
       try { return range.intersectsNode(n); } catch { return false; }
     });
     if (!all.length) return false;
@@ -1204,18 +1246,39 @@
   });
 
   function reanchor() {
+    var done = {}, todo = [];
+    Array.prototype.forEach.call(document.querySelectorAll('mark.cmt'), function (m) { done[m.dataset.cid] = 1; });
     state.comments.forEach(function (c) {
       /* An image comment has no quoted text to find. Searching for its alt
          text would paint a mark on any caption that happens to repeat it. */
-      if (c.kind === 'image' || isAnchored(c.cid)) return;
+      if (c.kind === 'image' || done[c.cid]) return;
       /* A comment whose quoted text is no longer in the document cannot anchor,
-         and findRange walks every text node to discover that. Retrying it on
+         and finding that out means searching the whole document. Retrying it on
          every drawer open made the first few clicks crawl on a brief carrying
          two dozen comments from earlier versions. Remember the miss instead. */
       if (c.noAnchor || c.unhl) return;
-      var r = findRange(main(), c.text, c.nth || 0);
-      if (r) wrapRange(r, c.cid, hlOf(c)); else c.noAnchor = true;
+      done[c.cid] = 1; todo.push(c);
     });
+    /* One flatten per pass, not one per comment. Every match is found first,
+       then wrapped from the end of the document backwards: wrapping splits text
+       nodes, and splitting a node only moves text AFTER the split, so a range
+       that ends earlier keeps its node and offset. A range that overlaps one
+       already wrapped this pass waits for the next pass, which flattens again;
+       overlaps are rare, so that is almost always one pass. */
+    while (todo.length) {
+      var f = flatten(main()), hits = [], next = [], floor = Infinity;
+      todo.forEach(function (c) {
+        var h = locate(f, c.text, c.nth || 0);
+        if (h) hits.push({ c: c, h: h }); else c.noAnchor = true;
+      });
+      hits.sort(function (x, y) { return y.h.start - x.h.start; });
+      hits.forEach(function (x) {
+        if (x.h.end > floor) { next.push(x.c); return; }
+        wrapRange(rangeOf(x.h), x.c.cid, hlOf(x.c), f.nodes.slice(x.h.a.k, x.h.b.k + 1));
+        floor = x.h.start;
+      });
+      todo = next;
+    }
     paintReplied();
     renderDrawer();
   }
