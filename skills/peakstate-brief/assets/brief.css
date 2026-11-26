@@ -217,6 +217,12 @@
     font: inherit; font-size: .92rem;
   }
   textarea.answer:focus, textarea[data-note]:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  /* Tick-box group: one or more choices saved as a note (brief.js). */
+  fieldset[data-note-group] { border: 0; margin: .4rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; }
+  fieldset[data-note-group] legend { width: 100%; padding: 0; margin-bottom: .2rem; }
+  fieldset[data-note-group] label { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-family: var(--font-ui); font-size: .85rem; }
+  fieldset[data-note-group] label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft, transparent); }
+  fieldset[data-note-group] label.suggested::after { content: "suggested"; font-size: .7rem; color: var(--muted); }
   /* An answered question shows it in the chip — there is no card edge to mark. */
   section.q:has(textarea.answer:not(:placeholder-shown)) .qid { background: var(--done-soft); color: var(--done); }
 

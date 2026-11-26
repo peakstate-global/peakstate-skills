@@ -499,6 +499,27 @@
     });
   });
 
+  /* ── tick-box groups ──
+     A <fieldset data-note-group> holding checkboxes and one hidden
+     <textarea data-note> keeps the ticked values in that note, comma-separated,
+     so they persist and export exactly like a typed note. Runs after the note
+     restore above, so a reload paints the saved ticks.
+     ponytail: applyRemote does not repaint the boxes; they catch up on reload. */
+  Array.prototype.forEach.call(document.querySelectorAll('fieldset[data-note-group]'), function (fs) {
+    var ta = fs.querySelector('textarea[data-note]');
+    var boxes = fs.querySelectorAll('input[type="checkbox"]');
+    if (!ta) return;
+    var on = ta.value.split(/\s*,\s*/);
+    Array.prototype.forEach.call(boxes, function (b) {
+      b.checked = on.indexOf(b.value) >= 0;
+      b.addEventListener('change', function () {
+        ta.value = Array.prototype.filter.call(boxes, function (x) { return x.checked; })
+          .map(function (x) { return x.value; }).join(', ');
+        ta.dispatchEvent(new Event('input'));
+      });
+    });
+  });
+
   /* ── ticks (questions + sections) ── */
   var sections = Array.prototype.slice.call(document.querySelectorAll('section.q, section.brief-section'));
   function idOf(sec) { return sec.dataset.q || 'sec:' + sec.dataset.sec; }

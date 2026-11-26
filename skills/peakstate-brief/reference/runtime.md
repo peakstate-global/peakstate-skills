@@ -97,6 +97,13 @@
   `notes: [{id, label, note}]`. Use these when the reader needs to jot against
   many items without one question per item. **Cmd/Ctrl-C with nothing selected (and focus
   outside a field) copies the same JSON.**
+- **Tick-box groups** — wrap checkboxes and one hidden note field in
+  `<fieldset data-note-group>`: `<label><input type="checkbox" value="Quality"> Quality</label>`
+  per choice, plus `<textarea data-note="unique-key" data-note-label="label" hidden></textarea>`.
+  The ticked values are saved in that note, comma-separated, so they persist and export
+  under `notes` like any other note field. Add `class="suggested"` to a label to mark
+  the author's proposal without ticking it. A pre-ticked default is only exported once
+  the reader changes it, so an accepted suggestion would look the same as an unreviewed one.
 - Select any text → popover with **five highlighter colour chips, then a sixth
   chip that clears** — and a comment
   textarea; saved comments render as `<mark>` highlights, click to edit/delete;
