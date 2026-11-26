@@ -2349,7 +2349,7 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('textarea[data-note]'), function (ta) {
       if (ta === document.activeElement) return;
-      ta.value = state.notes[ta.dataset.note] || '';
+      ta.value = state.notes[ta.dataset.note] || ta.defaultValue;
     });
     sections.forEach(function (sec) {
       var box = sec.querySelector('.tick input');
