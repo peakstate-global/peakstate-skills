@@ -211,12 +211,12 @@
   /* ── Answers ─────────────────────────────────────────── */
   .answerwrap { margin-top: .8rem; }
   .answerwrap label { font-size: .8rem; color: var(--muted); display: block; margin-bottom: .25rem; }
-  textarea.answer {
+  textarea.answer, textarea[data-note] {
     width: 100%; min-height: 3.2rem; resize: vertical; border: 1px solid var(--line);
     border-radius: 8px; background: var(--bg); color: var(--fg); padding: .6rem .7rem;
     font: inherit; font-size: .92rem;
   }
-  textarea.answer:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  textarea.answer:focus, textarea[data-note]:focus { outline: 2px solid var(--accent); border-color: transparent; }
   /* An answered question shows it in the chip — there is no card edge to mark. */
   section.q:has(textarea.answer:not(:placeholder-shown)) .qid { background: var(--done-soft); color: var(--done); }
 
