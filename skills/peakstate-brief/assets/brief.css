@@ -90,7 +90,8 @@
   /* ── Sections & questions ────────────────────────────── */
   /* No boxes. Sections are separated by space and a rule under the heading,
      the way a printed page does it — a card around every block turns a brief
-     into a stack of tiles and buries the reading order. */
+     into a stack of tiles and buries the reading order. The live spacing is
+     set in the v4 block below. */
   section.brief-section, section.q { margin: 2.6rem 0; }
   section.brief-section:first-child, section.q:first-child { margin-top: 1.5rem; }
     /* Clicking the heading ticks the section (brief.js), so it says so. A drag
@@ -918,7 +919,7 @@ body.fullwidth .gallery.pairs { grid-template-columns: repeat(4, minmax(0, 1fr))
    notch above body size — a reader who stops here has the answer.          */
 h2.part {
   font-size: 1.95rem; line-height: 1.2; font-weight: 400; letter-spacing: -.018em;
-  margin: 2.4rem 0 0; padding: 0;
+  margin: 6rem 0 0; padding: 0;
   border-bottom: 0; border-top: 0;
 }
 /* The chapter rule: a short gold stub, drawn by the heading itself so the
@@ -943,7 +944,10 @@ h2.part + p.partlede {
    style, and the only thing that changed is where its left edge sits.      */
 /* One step in on the left is the staircase; one step in on the right is so the
    text has a margin to stop against rather than the edge of the paper. */
-section.brief-section, section.q { margin: 1.7rem 0 0; padding-left: var(--step); padding-right: var(--step); }
+/* Space does the separating. The gap above a section (4rem) is four to five
+   times the gaps inside one (.75 to .9rem), so a reader sees where a section
+   ends without a box or a divider. A part opener sits further out (6rem). */
+section.brief-section, section.q { margin: 4rem 0 0; padding-left: var(--step); padding-right: var(--step); }
 section.brief-section:first-child, section.q:first-child { margin-top: 1.4rem; }
 /* The heading's type is declared ONCE, as two custom properties, because the
    tick has to be centred on that heading's first line box and a second copy of
@@ -1824,7 +1828,7 @@ table.diff-wrap, ul.diff-wrap, dl.diff-wrap { margin: 0; }
 section[data-round-state="new"] .sec-head, section[data-round-state="new"] .q-head,
 section[data-round-state="new"] .sec-body, section[data-round-state="new"] .q-body { box-shadow: -3px 0 0 var(--diff-add-bar); }
 section[data-round-state="new"] .sec-body, section[data-round-state="new"] .q-body { background: rgba(46,160,67,.06); }
-section.diff-retired { margin: 1.7rem 0 0; padding-inline: var(--step, 0); opacity: .75; }
+section.diff-retired { margin: 4rem 0 0; padding-inline: var(--step, 0); opacity: .75; }
 section.diff-retired .sec-head, section.diff-retired .q-head { display: flex; gap: .5rem; }
 section.diff-retired h3 { margin: 0; }
 section.diff-retired h3, section.diff-retired .sec-body, section.diff-retired .q-body, section.diff-retired .l5 {
