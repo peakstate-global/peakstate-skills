@@ -1510,10 +1510,11 @@
       }
       p = p.parentElement;
     }
-    /* A tabbed brief scrolls a section or part to its top, under the sticky
-       tab bar; centring a long section put its heading off the screen. */
-    var tabbed = document.body.getAttribute('data-tabs') && el.matches('section, h2.part');
-    el.scrollIntoView({ block: tabbed ? 'start' : 'center', behavior: 'smooth' });
+    /* A section or part scrolls to its top, so its heading shows below the
+       top bar (the root scroll-padding adds the breathing room). Centring a
+       section taller than the window put its heading off the screen. */
+    var whole = el.matches('section, h2.part');
+    el.scrollIntoView({ block: whole ? 'start' : 'center', behavior: 'smooth' });
   }
   /* Published, the host page cannot see this frame's hash, so a jump in here
      never reaches the address bar and nobody can copy a deep link. Tell the host,
@@ -3339,8 +3340,9 @@ var __briefTip = (() => {
          under the bar, because sections carry no scroll margin. */
       it.el.dispatchEvent(new CustomEvent('brief-reveal', { bubbles: true }));
       var bar = document.querySelector('.topbar');
-      /* A tabbed brief sets scroll-padding to clear its tab bar as well. */
-      var pad = parseFloat(document.documentElement.style.scrollPaddingTop) || 0;
+      /* The root scroll-padding clears the top bar (and a tabbed brief's tab
+         bar) with breathing room; the bar measurement is only a fallback. */
+      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       var off = pad || (bar ? bar.getBoundingClientRect().bottom : 0) + 12;
       window.scrollTo({ top: it.head.getBoundingClientRect().top + window.scrollY - off,
         behavior: reduce ? 'auto' : 'smooth' });
@@ -4022,7 +4024,7 @@ var __briefTip = (() => {
       nav.style.setProperty('--btabs-pl', Math.max(0, c.left - m.left) + 'px');
       nav.style.setProperty('--btabs-pr', Math.max(0, m.right - c.right) + 'px');
       nav.style.setProperty('--btabs-top', stickTop() + 'px');
-      document.documentElement.style.scrollPaddingTop = (stickTop() + nav.offsetHeight + 12) + 'px';
+      document.documentElement.style.scrollPaddingTop = (stickTop() + nav.offsetHeight + 40) + 'px';
     }
     window.addEventListener('resize', measure);
     if (window.ResizeObserver) new ResizeObserver(measure).observe(root);

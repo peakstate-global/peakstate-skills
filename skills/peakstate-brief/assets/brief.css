@@ -42,7 +42,11 @@
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  /* Every jump (a #link, the contents rail, a footnote) lands its target
+     below the sticky top bar with room to breathe, so a heading never sits
+     hidden under the bar or pressed against it. Tabbed briefs raise this
+     inline to clear the tab bar too. */
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body {
     margin: 0; background: var(--desk); color: var(--fg);
     font: 16px/1.62 var(--font-serif);
@@ -242,7 +246,6 @@
   ol.reflist > li {
     position: relative; margin: .55rem 0; color: var(--muted);
     padding-left: 3.6rem; text-indent: -1.6rem; line-height: 1.62;
-    scroll-margin-top: 4rem;
   }
   ol.reflist > li:target { background: var(--accent-soft); border-radius: 6px; }
   ol.reflist > li a { color: var(--accent); overflow-wrap: anywhere; }
@@ -257,7 +260,6 @@
   }
   blockquote.pull .qref { display: block; font-style: normal; font-size: .76rem; color: var(--muted); margin-top: .2rem; }
   blockquote.pull:target { background: var(--accent-soft); border-left-color: var(--accent); border-radius: 0 6px 6px 0; }
-  blockquote.pull { scroll-margin-top: 4rem; }
   a.backref { text-decoration: none; color: var(--muted); font-size: .8rem; margin-left: .3rem; }
   a.backref:hover { color: var(--accent); }
 
@@ -752,7 +754,7 @@ mark.cmt.replied::after { content: "\21A9"; font-size: .72em; vertical-align: su
 .brief-title .sub { color: var(--muted); font-size: 1.08rem; margin: .7rem 0 0; }
 
 h2.part { font-size: 2.05rem; line-height: 1.22; margin: 3.2rem 0 .2rem; padding-bottom: .5rem;
-          border-bottom: 3px solid var(--accent); letter-spacing: -.015em; scroll-margin-top: 5rem; }
+          border-bottom: 3px solid var(--accent); letter-spacing: -.015em; }
 h2.part .pnum { display: block; font: 600 11px/1.4 var(--font-ui); letter-spacing: .14em;
                 text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
 h2.part + p.partlede { color: var(--muted); margin: .55rem 0 1.4rem; font-size: 1.02rem; }
@@ -1548,7 +1550,7 @@ mark.cmt[data-hl] { color: var(--fg); }
    list: one entry per source, numbered 1.1, 1.2, its citation linking to the
    References entry and its quotes beneath. */
 ol.factnotes { list-style: none; padding: 0; margin: .5rem 0 0; }
-ol.factnotes > li { position: relative; padding-left: 2.6rem; margin: .9rem 0; scroll-margin-top: 4rem; }
+ol.factnotes > li { position: relative; padding-left: 2.6rem; margin: .9rem 0; }
 ol.factnotes > li:target { background: var(--accent-soft); border-radius: 6px; }
 ol.factsrc { list-style: none; padding: 0; margin: 0; }
 ol.factsrc > li { margin: 0 0 .5rem; }
