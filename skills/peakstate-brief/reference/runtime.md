@@ -104,6 +104,9 @@
   under `notes` like any other note field. Add `class="suggested"` to a label to mark
   the author's proposal without ticking it. A pre-ticked default is only exported once
   the reader changes it, so an accepted suggestion would look the same as an unreviewed one.
+  A group the reader empties (every box unticked) stores and exports the note `none`, so
+  "unticked everything" stays distinct from "left alone" (absent from `notes`). On reload
+  `none` ticks no box. A cleared free-standing note field still drops out of the export.
 - Select any text → popover with **five highlighter colour chips, then a sixth
   chip that clears** — and a comment
   textarea; saved comments render as `<mark>` highlights, click to edit/delete;

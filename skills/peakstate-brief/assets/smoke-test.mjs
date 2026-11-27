@@ -601,6 +601,39 @@ console.log(JSON.stringify({
   bigSharedNode: bigMarks.sh1 === 'Invoice INV-1301' && bigMarks.sh2 === 'for widget 1301',
   jsErrors: berr }, null, 1));
 
+// ── tick-box groups: unticking is not leaving alone ──────────────────────
+/* A fresh context, so nothing above has touched these groups. Row A is emptied,
+   Row B left alone, Row C switched to another box; the free note is typed then
+   cleared. An emptied group must export "none", or a consumer reads it as
+   "left alone, take the recommendation". */
+const gctx = await browser.newContext();
+await gctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+const gp = await gctx.newPage();
+const gerr = [];
+gp.on('pageerror', e => gerr.push(e.message));
+await gp.goto(url);
+const gNote = (j, id) => (j.notes.find((n) => n.id === id) || {}).note;
+await gp.uncheck('#grpA input[value="Delete"]');
+await gp.uncheck('#grpC input[value="Delete"]');
+await gp.check('#grpC input[value="Park"]');
+await gp.fill('#freeNote', 'typed then cleared');
+await gp.fill('#freeNote', '');
+await gp.click('#copyBtn');
+const gj = JSON.parse(await gp.evaluate(() => navigator.clipboard.readText()));
+await gp.reload();
+const gTicked = await gp.locator('#grpA input:checked').count();
+await gp.click('#copyBtn');
+const gj2 = JSON.parse(await gp.evaluate(() => navigator.clipboard.readText()));
+console.log(JSON.stringify({
+  groupEmptiedIsNone: gNote(gj, 'row-a') === 'none',
+  groupUntouchedAbsent: gNote(gj, 'row-b') === undefined,
+  groupOtherTickExports: gNote(gj, 'row-c') === 'Park',
+  groupReloadTicksNothing: gTicked === 0,
+  groupReloadStillNone: gNote(gj2, 'row-a') === 'none',
+  freeNoteClearedAbsent: gNote(gj, 'free-note') === undefined,
+  jsErrors: gerr }, null, 1));
+await gctx.close();
+
 await browser.close();
 
 /* ── two devices carry the same comment on: the merge keeps both ──────────

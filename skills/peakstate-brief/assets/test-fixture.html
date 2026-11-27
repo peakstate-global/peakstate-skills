@@ -198,6 +198,26 @@ Another paragraph.
 </ol>
   </div>
 </section>
+<!-- tick-box groups and a free-standing note: an emptied group exports "none",
+     an untouched pre-ticked group exports nothing, a cleared note drops out -->
+<div id="note-groups">
+<fieldset data-note-group id="grpA"><legend>Row A</legend>
+  <label><input type="checkbox" value="Delete"> Delete</label>
+  <label><input type="checkbox" value="Park"> Park</label>
+  <textarea data-note="row-a" data-note-label="Row A" hidden>Delete</textarea>
+</fieldset>
+<fieldset data-note-group id="grpB"><legend>Row B</legend>
+  <label><input type="checkbox" value="Delete"> Delete</label>
+  <label><input type="checkbox" value="Park"> Park</label>
+  <textarea data-note="row-b" data-note-label="Row B" hidden>Delete</textarea>
+</fieldset>
+<fieldset data-note-group id="grpC"><legend>Row C</legend>
+  <label><input type="checkbox" value="Delete"> Delete</label>
+  <label><input type="checkbox" value="Park"> Park</label>
+  <textarea data-note="row-c" data-note-label="Row C" hidden>Delete</textarea>
+</fieldset>
+<textarea data-note="free-note" data-note-label="Free note" id="freeNote"></textarea>
+</div>
 <!-- image lightbox: two eligible images and one inside a link, which must be skipped -->
 <figure><img id="lbA" alt="alt text A" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23c33'/%3E%3C/svg%3E"><figcaption>Fixture image A</figcaption></figure>
 <figure><img id="lbB" alt="Fixture image B" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%2336c'/%3E%3C/svg%3E"></figure>
