@@ -503,7 +503,10 @@
      A <fieldset data-note-group> holding checkboxes and one hidden
      <textarea data-note> keeps the ticked values in that note, comma-separated,
      so they persist and export exactly like a typed note. Runs after the note
-     restore above, so a reload paints the saved ticks.
+     restore above, so a reload paints the saved ticks. A group the reader
+     empties stores `none`, not an empty string: an empty note is deleted and so
+     drops out of the export, which would read as "left alone" when the reader
+     deliberately unticked everything. `none` matches no box on reload.
      ponytail: applyRemote does not repaint the boxes; they catch up on reload. */
   Array.prototype.forEach.call(document.querySelectorAll('fieldset[data-note-group]'), function (fs) {
     var ta = fs.querySelector('textarea[data-note]');
@@ -514,7 +517,7 @@
       b.checked = on.indexOf(b.value) >= 0;
       b.addEventListener('change', function () {
         ta.value = Array.prototype.filter.call(boxes, function (x) { return x.checked; })
-          .map(function (x) { return x.value; }).join(', ');
+          .map(function (x) { return x.value; }).join(', ') || 'none';
         ta.dispatchEvent(new Event('input'));
       });
     });
