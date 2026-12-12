@@ -124,6 +124,9 @@ FROM=1 DRY=0 CUR=1 FAILING=0 ARMED=0 TOTAL=0
 WORK="" STATUS_FILE="" LEDGER=""
 declare -a RESULT=()
 
+# Eight blank lines after every answer: the newest batch of instructions always starts
+# below a visible gap, so after Enter scrolls the screen the reader finds it at a glance.
+input_gap() { printf '\n\n\n\n\n\n\n\n'; }
 clear_screen() { [[ -t 1 ]] || return 0; tput clear 2>/dev/null || printf '\033[2J\033[3J\033[H'; }
 say()  { printf '  %s\n' "$1"; }
 note() { printf '  %s%s%s\n' "$DIM" "$1" "$RESET"; }
@@ -149,6 +152,7 @@ wait_enter() {
   if (( DRY )); then note "(dry run: no pause)"; return 0; fi
   printf '  %s%s%s ' "$DIM" "${1:-Press Return when that is done.}" "$RESET"
   read -r _ || true
+  input_gap
 }
 
 # ask_secret VAR "Prompt": hidden input into VAR. Never echo, log or write VAR
@@ -160,6 +164,7 @@ ask_secret() {
     printf '\n  %s%s%s ' "$BOLD" "$2" "$RESET"
     read -rs _v || true
     printf '\n'
+    input_gap
   fi
   [[ -n "$_v" ]] || fail "$CUR" "Nothing was typed at the hidden prompt. Run again from this stage."
   printf -v "$1" '%s' "$_v"
@@ -172,6 +177,7 @@ confirm_word() {
   if (( DRY )); then note "(dry run: typed confirmation skipped)"; return 0; fi
   printf '\n  Type %s%s%s to go on, or anything else to stop: ' "$BOLD" "$1" "$RESET"
   read -r reply || true
+  input_gap
   [[ "$reply" == "$1" ]] || fail "$CUR" "Stopped at the typed confirmation. Nothing irreversible ran."
 }
 
